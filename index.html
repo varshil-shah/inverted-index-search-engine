@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invert Index Search Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔍 Inverted Index Demo</h1>
+      <p>Understanding the Data Structure Behind Search Engines</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number" id="docCount">0</div>
+        <div class="stat-label">Documents</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="termCount">0</div>
+        <div class="stat-label">Unique Terms</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="indexSize">0</div>
+        <div class="stat-label">Index Entries</div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="card">
+        <h2>📄 Add Documents</h2>
+        <div class="input-section">
+          <div class="input-group">
+            <label for="docTitle">Document Title</label>
+            <input type="text" id="docTitle" placeholder="Enter document title...">
+          </div>
+          <div class="input-group">
+            <label for="docContent">Document Content</label>
+            <textarea id="docContent" placeholder="Enter document content..."></textarea>
+          </div>
+          <button class="btn" onclick="addDocument()">Add Document</button>
+          <button class="btn btn-secondary" onclick="clearDocuments()">Clear All</button>
+        </div>
+
+        <div class="sample-docs">
+          <label>Quick Add Sample Documents:</label><br>
+          <button class="sample-doc-btn" onclick="addSampleDoc('tech')">Tech Article</button>
+          <button class="sample-doc-btn" onclick="addSampleDoc('cooking')">Cooking Recipe</button>
+          <button class="sample-doc-btn" onclick="addSampleDoc('travel')">Travel Guide</button>
+          <button class="sample-doc-btn" onclick="addSampleDoc('science')">Science Paper</button>
+        </div>
+
+        <h3 style="margin: 20px 0 10px 0; color: #4a5568;">Document Collection</h3>
+        <div class="documents-list" id="documentsList">
+          <div class="no-results">No documents added yet. Add some documents to build the index!</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🏗️ Inverted Index Structure</h2>
+        <div class="index-visualization" id="indexVisualization">
+          <div class="no-results">Index will appear here once you add documents</div>
+        </div>
+      </div>
+
+      <div class="card search-section">
+        <h2>🔍 Search Engine</h2>
+        <div class="input-group">
+          <label for="searchQuery">Search Query</label>
+          <input type="text" id="searchQuery" class="search-input" placeholder="Enter search terms..."
+            onkeyup="if(event.key==='Enter') search()">
+        </div>
+        <button class="btn" onclick="search()">Search</button>
+        <button class="btn btn-secondary" onclick="clearResults()">Clear Results</button>
+
+        <h3 style="margin: 20px 0 10px 0; color: #4a5568;">Search Results</h3>
+        <div class="search-results" id="searchResults">
+          <div class="no-results">Enter a search query to see results</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
